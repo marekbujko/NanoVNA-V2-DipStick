@@ -4,7 +4,9 @@ Versions are `V2-x.y`, each based on a DipStick release (DT-x.yz). DipStick's
 own changes are in
 [its changelog](https://github.com/HamRadioDude/NanoVNA-DipStick/blob/main/CHANGELOG-DT.md).
 
-## Unreleased
+## V2-0.9
+
+Still based on DipStick DT-1.17: these are port changes.
 
 - **A short set-up at the first start.** Displays and touch panels are mounted
   differently from one SAA-2N to the next: on some, touch was mirrored, the jog
@@ -14,13 +16,23 @@ own changes are in
   screen, the jog's direction and the side where Calibrate shows the ports. It
   also runs after Settings > Touch calibration. Units that are already set up
   don't see it, and once skipped (press the jog in) it doesn't come back by
-  itself.
+  itself. By KJ5HST (#22).
 - **3.2 KB more room in flash.** About's "Community built" line is drawn in
   the regular small font, the change DipStick made for the H4 in DT-2.0
   (from our note on #225). Nothing else used the bold small font, so it
   drops out of the image: 167,736 bytes instead of 171,000. This is a
   one-line change to `dt/dt_screens.c`, marked in the file, the only place
   `dt/` differs from DipStick's copy.
+- **When touch calibration refuses the crosses, it shows what the panel
+  read.** "Not clear, again" now lists "Last try read:" with the readings at
+  each of the three crosses. A photo of that screen tells a panel that reads
+  differently from one with a fault: on #18 it showed one direction barely
+  changing, which the factory firmware's own touch test then confirmed as
+  hardware.
+
+Tested on a real SAA-2N: the first-start set-up from Settings > Touch
+calibration, a refused try with its readings, touch, the jog and Antenna
+Check. Calibrations and settings from V2-0.8 are kept.
 
 ## V2-0.8
 

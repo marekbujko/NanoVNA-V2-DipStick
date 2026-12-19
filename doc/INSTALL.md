@@ -111,6 +111,10 @@ skip the crosses, it stays away until you start it yourself. To do it later, or
 again: Settings > Touch calibration, opened with the jog if touch is off.
 Settings > Screen and Settings > Jog direction still change each one by itself.
 
+If the crosses are refused ("Not clear, again") however carefully you touch
+them, the screen lists what the panel read at each one. Post a photo of it in
+an issue: it shows whether the panel reads differently or has a fault.
+
 **Finish or skip the set-up before you connect a PC program** (NanoVNA-QT, for
 example). The unit doesn't answer over USB while the set-up waits for you.
 
