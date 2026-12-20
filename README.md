@@ -39,9 +39,36 @@ open: it reads 9.97 ft. The measurement screens
 
 | | |
 |---|---|
-| **Tested on** | Zeenko SAA-2N (shows HW 2_2): GD32F303 MCU, 4" 480 x 320 ST7796 screen, resistive touch, 3-way jog lever |
+| **Built for** | The GigaDevice GD32F303 processor of the NanoVNA V2_2 design. Some units are reported to have an Artery AT32F403A instead: see [GD32 or AT32?](#gd32-or-at32) |
+| **Tested on** | Zeenko SAA-2N (shows HW 2_2): 4" 480 x 320 ST7796 screen, resistive touch, 3-way jog lever |
 | **Should work on** | Other 4" NanoVNA V2_2 boards with the ST7796 screen (if the picture is upside down, change Settings > Screen) |
 | **Not for** | 2.8" V2 units (the screen is too small for DipStick's 320 x 480 layout), the 3" SAA-2 with SMA connectors (different screen: it stays white; flash its own firmware to go back. AllanRichardson has an [experimental version for it](https://github.com/AllanRichardson/NanoVNA-V2-DipStick/releases), not tested here), V2_2 units with a 3.4" screen (also white with this build; [one owner reports](https://github.com/ukbodypilot/NanoVNA-V2-DipStick/issues/9) that AllanRichardson's version works), NanoVNA-F V2 (DipStick has [its own builds](https://github.com/HamRadioDude/NanoVNA-DipStick/releases) for it), NanoVNA V2 Plus4 / Plus4 Pro (different board), NanoVNA-H / H4 (use [DipStick](https://github.com/HamRadioDude/NanoVNA-DipStick) itself) |
+
+### GD32 or AT32?
+
+This firmware is built for the GigaDevice **GD32F303**, the processor in the
+NanoVNA V2_2 design and in Zeenko's own schematic for it. Some SAA-2 and
+SAA-2N units are reported to have an Artery **AT32F403A** instead: Zeenko's current factory
+firmware is built with Artery's libraries, and
+[juanvelo's SAA2-DipStick](https://github.com/juanvelo/SAA2-DipStick), a
+separate DipStick-style firmware written from scratch (not this port), is
+made for that chip. **This firmware has not been tried on an AT32 unit.**
+
+Both kinds use the same bootloader and the same flashing tools, so the tools
+can't tell you which one you have, and they load either file without
+complaint. The only sure way is to look at the chip:
+
+1. Switch the unit off, unplug it, and open the case.
+2. Find the main processor: the largest square chip, with contacts on all four sides. The
+   first line printed on it starts with **GD32** or **AT32**.
+3. **GD32F303** (for example GD32F303CCT6): this firmware is for you.
+   **AT32F403A**: it hasn't been tried here. If you try it anyway, please
+   [open an issue](../../issues) with what happened, or use juanvelo's
+   firmware, which is made for that chip.
+
+Either way, flashing never overwrites the bootloader, so you can always go
+back: hold the jog right while you switch on, and flash your factory firmware
+from [zeenko.tech](https://zeenko.tech/).
 
 ## What you get
 
