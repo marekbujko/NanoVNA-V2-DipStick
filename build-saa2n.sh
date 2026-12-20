@@ -12,7 +12,7 @@ if [ "$MODE" = stock ]; then
   FLAGS="$COMMON -DSAVEAREA_MAX=7"; DT=0
 else
   LD=./gd32f303cc_with_bootloader_saa2n.ld
-  FLAGS="$COMMON -DSAVEAREA_MAX=5 -DSAVEAREA_BYTES_CFG=12288 -DAPP_FLASH_END=0x08030000"; DT=1
+  FLAGS="$COMMON -DSAVEAREA_MAX=5 -DSAVEAREA_BYTES_CFG=12288 -DAPP_FLASH_END=0x08030000 -DMESSAGELOG_SIZE=256"; DT=1; OPT=-Os
 fi
 # libopencm3: its top Makefile mis-quotes SRCLIBDIR under make 4.4, build it directly
 # The gd32 headers include the stm32/f1 interrupt list, which is generated and
@@ -25,7 +25,7 @@ done
 make clean >/dev/null
 LOG=build.log
 # -o $LD: never let libopencm3's genlink rule regenerate (overwrite) the linker script
-make -j3 -o "$LD" BOARDNAME=board_v2_2 EXTRA_CFLAGS="$FLAGS" LDSCRIPT="$LD" DT=$DT >"$LOG" 2>&1 || { grep -E "error|Error" "$LOG" | head -30; exit 1; }
+make -j3 -o "$LD" OPT="${OPT:--O2}" BOARDNAME=board_v2_2 EXTRA_CFLAGS="$FLAGS" LDSCRIPT="$LD" DT=$DT >"$LOG" 2>&1 || { grep -E "error|Error" "$LOG" | head -30; exit 1; }
 grep -E "warning:" "$LOG" | grep -v "move.h" | sort -u | head -20 || true
 grep -A2 "Memory region" "$LOG"
 git diff --quiet -- "$LD" || { echo "linker script was modified!"; exit 1; }

@@ -51,8 +51,11 @@ OBJS	+= \
 	$(MCULIB)/si5351.o \
 	$(MCULIB)/usbserial.o
 
-CFLAGS         += -O2 -g
-CPPFLAGS       += $(EXTRA_CFLAGS) -O2 -g -ffast-math -fstack-protector-strong -I$(BOARDNAME) -I$(MCULIB)/include -DMCULIB_DEVICE_STM32F103 -DSTM32F103 -DSTM32F1 -D_XOPEN_SOURCE=600
+# OPT: -O2 by default; the SAA-2N DipStick build passes -Os (build-saa2n.sh), which frees
+# about 19 KB. Sweep timing is set by the hardware: -Os measured the same on a real SAA-2N.
+OPT            ?= -O2
+CFLAGS         += $(OPT) -g
+CPPFLAGS       += $(EXTRA_CFLAGS) $(OPT) -g -ffast-math -fstack-protector-strong -I$(BOARDNAME) -I$(MCULIB)/include -DMCULIB_DEVICE_STM32F103 -DSTM32F103 -DSTM32F1 -D_XOPEN_SOURCE=600
 CPPFLAGS       += -Wall -Wno-unused-function -Werror=implicit-fallthrough
 # CPPFLAGS      += -DDISPLAY_ST7796
 CPPFLAGS       +=  -ffunction-sections -fdata-sections
