@@ -16,7 +16,7 @@ support. Everything this port builds on is listed under [Credits](#credits).
 > [here](../../issues) instead. If DipStick is useful to you, thank its author
 > through the links on its About screen.
 
-**Current version: V2-0.9**, based on DipStick **DT-1.17**.
+**Current version: V2-1.0**, based on DipStick **DT-2.01**.
 What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 | Main menu | Bands | Calibrate | Calibration wizard |
@@ -45,12 +45,13 @@ open: it reads 9.97 ft. The measurement screens
 
 ## What you get
 
-Everything in DipStick DT-1.17 that the V2_2's hardware can do:
+Everything in DipStick DT-2.01 that the V2_2's hardware can do:
 
 - **Calibration wizard**: OPEN, SHORT, LOAD on PORT 1, with a check that
   catches the wrong part. Saved by range: **HF all bands** (1.5–31 MHz),
   **VHF/UHF** (45–475 MHz), **LoRa/33cm** (800–1000 MHz), the new
-  **1 to 3 GHz** (23 cm, 2.4 GHz), or one band.
+  **1 to 3 GHz** (23 cm, 2.4 GHz), or one band. An optional **THRU** step
+  (a cable from PORT 1 to PORT 2) adds what the PORT 2 screens need.
 - **Antenna Check**: big SWR at your target frequency, best SWR and where it
   is, impedance, 2:1 bandwidth, a lengthen / shorten hint. MODE (CW, digital,
   SSB, AM, FM) puts the target in the middle of that part of the band plan, or
@@ -58,10 +59,17 @@ Everything in DipStick DT-1.17 that the V2_2's hardware can do:
 - **Band presets** from 160 m to 23 cm, LoRa 433/868/915, Airband, MURS,
   Marine, GMRS/FRS, CB and ADS-B (978 and 1090 MHz), with band edges and MODE targets for your ITU
   region (Settings > ITU region; Region 2, the Americas, by default).
+- **Custom range**: type a start and an end, and it works like a band of your
+  own in Antenna Check, the charts and Tune Mode. A TARGET typed outside the
+  sweep goes to the band that has it, or to a custom range around it.
 - **Multi-band scan, Tune Mode, SWR Chart, Cable Check, Saved Results**, help
   pages, themes, 75 Ω reference.
-- **Advanced** (on the main menu): the Smith and R + jX charts and Coax Test. Hold the push in one of them to go back to Advanced, and again
-  for the main menu.
+- **Advanced** (on the main menu): the Smith and R + jX charts (they mark
+  where the antenna is resonant) and Coax Test, and the **PORT 2 screens**:
+  **Loss / Gain** through a cable, attenuator or amplifier, **Filter Check**
+  (band-pass, low-pass, high-pass or notch, with its 3 dB edges) and
+  **Choke Check** (common-mode rejection, 160 m to 2 m). Hold the push in one
+  of them to go back to Advanced, and again for the main menu.
 
 How it differs from DipStick on the H4:
 
@@ -70,6 +78,7 @@ How it differs from DipStick on the H4:
 | Frequency range | up to 1.5 GHz (harmonics above 300 MHz) | 50 kHz to 3 GHz (the V2_2 rating), hence the 1–3 GHz preset |
 | Calibration slots | 7 | 5 (four ranges and one band) |
 | Starter calibrations | built in | none: calibrate once with your kit (about a minute) |
+| "Everything" calibration (1.5–1000 MHz in one go) | yes | not yet: on the V2 that slot holds 1–3 GHz |
 | SD card backup | yes (hardware 4.3+) | no (the V2_2 has no card slot) |
 | Brightness setting | yes | no (the V2_2 backlight isn't dimmable) |
 | Generator chip setting | yes | not needed |
@@ -143,8 +152,9 @@ the PC emulator that renders every screen from the real firmware image:
 
 | File | What it does |
 |---|---|
-| `dt/dt_ui.c`, `dt/dt_analyzer.c` | DipStick's interface and analysis, from DT-1.17; V2 changes marked `DT_V2` |
-| `dt/dt_screens.c`, `dt/dt_gfx.c`, `dt/dt_fonts.c`, `dt/dt_qr.c` | DipStick's screen drawing, renderer, fonts and QR codes, unchanged |
+| `dt/dt_ui.c`, `dt/dt_analyzer.c` | DipStick's interface and analysis, from DT-2.01; V2 changes marked `DT_V2`, and two lines marked `PORT CHANGE` |
+| `dt/dt_screens.c`, `dt/dt_gfx.c`, `dt/dt_fonts.c`, `dt/dt_qr.c` | DipStick's screen drawing, renderer, fonts and QR codes; one line marked `PORT CHANGE` (the THRU picture) |
+| `dt/dt_port_arrow.h` | This port's pictures of its connectors, for the calibration and THRU steps |
 | `dt/dt_host.h` | What DipStick's C code sees of the V2 firmware |
 | `dt/dt_core.c` | Builds `dt_ui.c` and `dt_analyzer.c` as one unit, plus the input bridge |
 | `dt/dt_host.cpp` | The V2 side: sweeps, calibration slots, screen, jog and touch, flash |
