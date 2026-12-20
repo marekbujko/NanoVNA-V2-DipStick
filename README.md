@@ -40,7 +40,7 @@ open: it reads 9.97 ft. The measurement screens
 | | |
 |---|---|
 | **Built for** | The GigaDevice GD32F303 processor of the NanoVNA V2_2 design. Some units are reported to have an Artery AT32F403A instead: see [GD32 or AT32?](#gd32-or-at32) |
-| **Tested on** | Zeenko SAA-2N (shows HW 2_2): 4" 480 x 320 ST7796 screen, resistive touch, 3-way jog lever |
+| **Tested on** | Zeenko SAA-2N (shows HW 2_2): GD32F303CCT6 (read off the chip), 4" 480 x 320 ST7796 screen, resistive touch, 3-way jog lever |
 | **Should work on** | Other 4" NanoVNA V2_2 boards with the ST7796 screen (if the picture is upside down, change Settings > Screen) |
 | **Not for** | 2.8" V2 units (the screen is too small for DipStick's 320 x 480 layout), the 3" SAA-2 with SMA connectors (different screen: it stays white; flash its own firmware to go back. AllanRichardson has an [experimental version for it](https://github.com/AllanRichardson/NanoVNA-V2-DipStick/releases), not tested here), V2_2 units with a 3.4" screen (also white with this build; [one owner reports](https://github.com/ukbodypilot/NanoVNA-V2-DipStick/issues/9) that AllanRichardson's version works), NanoVNA-F V2 (DipStick has [its own builds](https://github.com/HamRadioDude/NanoVNA-DipStick/releases) for it), NanoVNA V2 Plus4 / Plus4 Pro (different board), NanoVNA-H / H4 (use [DipStick](https://github.com/HamRadioDude/NanoVNA-DipStick) itself) |
 
@@ -60,7 +60,11 @@ complaint. The only sure way is to look at the chip:
 
 1. Switch the unit off, unplug it, and open the case.
 2. Find the main processor: the largest square chip, with contacts on all four sides. The
-   first line printed on it starts with **GD32** or **AT32**.
+   first line printed on it starts with **GD32** or **AT32**. On our SAA-2N it is marked U303
+   on the board, next to the USB socket, and looks like this:
+
+   <img src="doc/img/gd32-chip.jpg" alt="The GD32F303CCT6 processor on our SAA-2N, marked U303" width="240">
+
 3. **GD32F303** (for example GD32F303CCT6): this firmware is for you.
    **AT32F403A**: it hasn't been tried here. If you try it anyway, please
    [open an issue](../../issues) with what happened, or use juanvelo's
