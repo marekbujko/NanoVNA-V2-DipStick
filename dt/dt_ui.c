@@ -2821,7 +2821,13 @@ static void dt_kp_enter(uint32_t unit) {
   if (U.kp_target) {                               // Antenna Check's TARGET: anywhere in the sweep on screen
     if (!U.kp[0]) { dt_go(V_CHECK, 0); return; }   // nothing typed: back unchanged
 #ifdef DT_CUSTOM_RANGE
+    // PORT CHANGE, not yet in DipStick's own copy: dt_kp_low() and "the H4" are not for DT_V2, as in the
+    // Custom range's own check above. Goes upstream with the V2 move to 2.0.
+#ifdef DT_V2
+    if (f < DT_KP_MIN || f > FREQUENCY_MAX) { U.kp_err = f && f < DT_KP_MIN ? "Too low: 10 kHz or more" : "Too high for this unit"; U.dirty = true; return; }
+#else
     if (f < DT_KP_MIN || f > FREQUENCY_MAX) { U.kp_err = dt_kp_low(f) ? "Too low: 10 kHz or more" : "Too high for the H4"; U.dirty = true; return; }
+#endif
     if (f < frequency0 || f > frequency1) { dt_goto_freq(f); return; }
 #else
     if (f < frequency0 || f > frequency1) { U.kp_err = "Outside this band's sweep"; U.dirty = true; return; }

@@ -210,6 +210,11 @@ typedef struct {
   const char *name;
 } dt_band_t;
 #define DT_BAND_COUNT     26   // with ADS-B 978 and 1090, as in nanovna.h for DT_V2
+// DT-2.0 "Custom range": a band whose edges the user types, one more row of dt_bands[] after the
+// presets (as nanovna.h on the H4 and NANOVNA_F_V2/dipstick.c). The index is for RAM only.
+#define DT_CUSTOM_RANGE
+#define DT_BAND_CUSTOM    DT_BAND_COUNT
+#define DT_BANDS_ALL      (DT_BAND_COUNT + 1)
 #define DT_BAND_HF_FIRST    0   // 160m .. 10m
 #define DT_BAND_VU_FIRST   10   // 6m, 2m, 1.25m, 70cm, 33cm, 23cm
 #define DT_BAND_LORA_FIRST 16   // LoRa 433 / 868 / 915
@@ -227,7 +232,8 @@ enum {
 };
 // ITU regions for band edges and MODE targets (IARU R1 / R2 / R3)
 enum { DT_ITU_R1 = 1, DT_ITU_R2 = 2, DT_ITU_R3 = 3 };
-extern const dt_band_t dt_bands[DT_BAND_COUNT];  // Region 2 base; use dt_band_lo/hi for edges
+extern const dt_band_t dt_bands[DT_BANDS_ALL];   // Region 2 base; use dt_band_lo/hi for edges
+extern freq_t dt_custom_lo, dt_custom_hi;        // the custom range's edges in Hz; hi 0 = none set
 extern freq_t dt_target_freq;
 extern int8_t dt_band;
 extern int8_t dt_mode;

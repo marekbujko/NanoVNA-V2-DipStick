@@ -2,7 +2,7 @@
 about 317fe8ef53d26588
 advanced 72e06a69ece3ff64
 band_picked 0012bf883b3b0f43
-bands 9394941c4d763ff4
+bands c492a97e55bed356
 cal_step1 7d7b62ca78830f5d
 cal_step1_left 43520cc5e09a07fc
 calibrate f855c7faaf7f225e
