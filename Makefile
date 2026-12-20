@@ -39,7 +39,7 @@ CPPFLAGS += -DDT_V2 -DDT_HOST_PORT_ARROW -Idt
 # DipStick 2.0's features, which upstream builds on the H4 only until each has run on a unit.
 # Set here, not in dt_host.h: dt_screens.c sees only dt_screens.h, and the switches change the
 # screens' shared structures, so every file has to be built with the same set.
-DT_FEATURES ?= -DDT_CUSTOM_RANGE -DDT_TUNE_UNCAL -DDT_RES_MARK
+DT_FEATURES ?= -DDT_CUSTOM_RANGE -DDT_TUNE_UNCAL -DDT_RES_MARK -DDT_ADVICE_GATE
 CPPFLAGS += $(DT_FEATURES)
 # The menus and analyzer are built for size, which frees almost 9 KB. Sweeping and drawing stay at -O2.
 dt/dt_core.o: CPPFLAGS += -Os
