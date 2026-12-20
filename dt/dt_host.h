@@ -210,9 +210,8 @@ typedef struct {
   const char *name;
 } dt_band_t;
 #define DT_BAND_COUNT     26   // with ADS-B 978 and 1090, as in nanovna.h for DT_V2
-// DT-2.0 "Custom range": a band whose edges the user types, one more row of dt_bands[] after the
+// DT-2.0 "Custom range" (DT_CUSTOM_RANGE, set in the Makefile): a band whose edges the user types, one more row of dt_bands[] after the
 // presets (as nanovna.h on the H4 and NANOVNA_F_V2/dipstick.c). The index is for RAM only.
-#define DT_CUSTOM_RANGE
 #define DT_BAND_CUSTOM    DT_BAND_COUNT
 #define DT_BANDS_ALL      (DT_BAND_COUNT + 1)
 #define DT_BAND_HF_FIRST    0   // 160m .. 10m

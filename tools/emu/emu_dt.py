@@ -16,7 +16,9 @@ script: comma list of steps: R L C LONG (jog right/left/click/long press),
         TAP:label (touch the middle of the text "label" on the screen),
         EXPECT:title (stop with an error unless the screen's title is "title"),
         EXPECT:#n (the same for the screen number, DT_SCR_* in dt_screens.h),
-        TITLE (print the screen's title)
+        TITLE (print the screen's title), MADCTL (print the last MADCTL value),
+        POKE:symbol:byte (write one byte to a variable, e.g. POKE:ili9341_rgb666:1),
+        CALSTAT (print current_props._cal_status: 0x100 = the calibration is applied)
 
 The panel size is not assumed: it is what the firmware draws first (portrait,
 320 x 480 on the 4" SAA-2N, 240 x 320 on the 3" SAA-2), and touches are
@@ -284,6 +286,10 @@ for step in script.split(','):
     elif step == 'PORTS:top':                              # a unit with its ports on the landscape picture's top edge
         a = S('config') + layout.offset('config_t', 'ui_options'); uc.mem_write(a, bytes([uc.mem_read(a, 1)[0] | 4]))
     elif step == 'TITLE': print('title =', repr(title()))
+    elif step == 'MADCTL': print('madctl =', hex(state['madctl'][-1]) if state['madctl'] else 'none')
+    elif step.startswith('POKE:'):
+        _, name, val = step.split(':'); uc.mem_write(S(name), bytes([int(val, 0)]))
+    elif step == 'CALSTAT': print('cal_status =', hex(struct.unpack('<H', uc.mem_read(S('current_props') + P('_cal_status'), 2))[0]))
     elif step.startswith('P:'):
         _, x, y = step.split(':'); touch_portrait(int(x), int(y))
     elif step.startswith('T:'):
