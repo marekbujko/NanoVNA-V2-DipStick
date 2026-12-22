@@ -11,12 +11,21 @@ screens and antenna tools are unchanged. Underneath, they now run on the open
 instead of NanoVNA-D, so they work on V2 hardware, which the original doesn't
 support. Everything this port builds on is listed under [Credits](#credits).
 
-> **This is an unofficial port.** Please don't send bugs in this port to
+> **The files on this page are an unofficial port.** Please don't send bugs in them to
 > HamRadioDude or the NanoVNA V2 developers: open an issue
 > [here](../../issues) instead. If DipStick is useful to you, thank its author
 > through the links on its About screen.
 
-**Current version: V2-1.0**, based on DipStick **DT-2.01**.
+> **SAA-2N owners: DipStick 2.0 for this unit now comes from DipStick itself.**
+> Download it from HamRadioDude's page:
+> **[DipStick 2.0 for the SAA-2N](https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/saa2n-2.0)**.
+> It is this port with the same screens and features as V2-1.0, and it keeps
+> your V2-1.0 calibrations. We ran that exact file on our SAA-2N before it was
+> released. Follow the [install guide](doc/INSTALL.md) here with that file, and
+> report problems with it [there](https://github.com/HamRadioDude/NanoVNA-DipStick/issues).
+> The Plus4 build still comes from this repository.
+
+**Current version here: V2-1.0**, based on DipStick **DT-2.01**.
 What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 | Main menu | Bands | Calibrate | Calibration wizard |
@@ -43,7 +52,7 @@ open: it reads 9.97 ft. The measurement screens
 | **Tested on** | Zeenko SAA-2N (shows HW 2_2): GD32F303CCT6 (read off the chip), 4" 480 x 320 ST7796 screen, resistive touch, 3-way jog lever |
 | **Should work on** | Other 4" NanoVNA V2_2 boards with the ST7796 screen (if the picture is upside down, change Settings > Screen) |
 | **Plus4** | NanoVNA V2 Plus4 / Plus4 Pro: a separate file, [V2-1.0-plus4](https://github.com/ukbodypilot/NanoVNA-V2-DipStick/releases/tag/V2-1.0-plus4), tested on two units ([doc/PLUS4.md](https://github.com/ukbodypilot/NanoVNA-V2-DipStick/blob/plus4/doc/PLUS4.md)). Don't flash the normal file to a Plus4 |
-| **Not for** | 2.8" V2 units (the screen is too small for DipStick's 320 x 480 layout), the 3" SAA-2 with SMA connectors (different screen: it stays white; flash its own firmware to go back. AllanRichardson has an [experimental version for it](https://github.com/AllanRichardson/NanoVNA-V2-DipStick/releases), not tested here), V2_2 units with a 3.4" screen (also white with this build; [one owner reports](https://github.com/ukbodypilot/NanoVNA-V2-DipStick/issues/9) that AllanRichardson's version works), NanoVNA-F V2 (DipStick has [its own builds](https://github.com/HamRadioDude/NanoVNA-DipStick/releases) for it), NanoVNA-H / H4 (use [DipStick](https://github.com/HamRadioDude/NanoVNA-DipStick) itself) |
+| **Not for** | 2.8" V2 units (this build is laid out for a 320 x 480 screen, so theirs turns white with lines; miertink has a [separate 2.8" V2_2 build](https://github.com/miertink/NanoVNA-V2-DipStick) with a [browser flasher](https://miertink.github.io/NanoVNA-V2-DipStick/), an experimental test version, not tested here), the 3" SAA-2 with SMA connectors (different screen: it stays white; flash its own firmware to go back. AllanRichardson has an [experimental version for it](https://github.com/AllanRichardson/NanoVNA-V2-DipStick/releases), not tested here), V2_2 units with a 3.4" screen (also white with this build; [one owner reports](https://github.com/ukbodypilot/NanoVNA-V2-DipStick/issues/9) that AllanRichardson's version works), NanoVNA-F V2 (DipStick has [its own builds](https://github.com/HamRadioDude/NanoVNA-DipStick/releases) for it), NanoVNA-H / H4 (use [DipStick](https://github.com/HamRadioDude/NanoVNA-DipStick) itself) |
 
 ### GD32 or AT32?
 
@@ -126,11 +135,13 @@ unchanged too. See [doc/PORTING.md](doc/PORTING.md) for exactly what changed.
 Full steps, including how to get back to the factory firmware:
 **[doc/INSTALL.md](doc/INSTALL.md)**. In short:
 
-1. Download `saa2n-dipstick-V2-x.y.bin` from the [Releases](../../releases) page.
+1. Download the `.bin` file from
+   [DipStick 2.0 for the SAA-2N](https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/saa2n-2.0)
+   (this port's own builds are still on the [Releases](../../releases) page).
 2. Put the unit in its bootloader. From Zeenko's firmware: CONFIG > SETTINGS >
    BOOTLOAD > RESET AND ENTER BOOT. From this firmware: Settings > Firmware
    update, pressed twice.
-3. `python3 bootload_firmware.py -s /dev/ttyACM0 -f saa2n-dipstick-V2-x.y.bin`
+3. `python3 bootload_firmware.py -s /dev/ttyACM0 -f <the file you downloaded>`
 4. On first start: follow the short set-up (three crosses, which end is up, push
    the jog up), then Calibrate.
 
