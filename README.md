@@ -11,21 +11,25 @@ screens and antenna tools are unchanged. Underneath, they now run on the open
 instead of NanoVNA-D, so they work on V2 hardware, which the original doesn't
 support. Everything this port builds on is listed under [Credits](#credits).
 
-> **The files on this page are an unofficial port.** Please don't send bugs in them to
-> HamRadioDude or the NanoVNA V2 developers: open an issue
-> [here](../../issues) instead. If DipStick is useful to you, thank its author
-> through the links on its About screen.
+> **SAA-2N owners: this unit's DipStick now lives in DipStick itself.**
+> - **Download:** [DipStick 2.0 for the SAA-2N](https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/saa2n-2.0),
+>   on HamRadioDude's page. It is this port, with the same screens and features
+>   as V2-1.0, and it keeps your V2-1.0 calibrations. We ran that exact file on
+>   our SAA-2N before it was released. The [install guide](doc/INSTALL.md) here
+>   works for it.
+> - **Problems and ideas:** [his issues page](https://github.com/HamRadioDude/NanoVNA-DipStick/issues).
+> - **The SAA-2N build here is frozen at V2-1.0.** It stays up as a fallback,
+>   and new versions come from his page.
+>
+> **Plus4 owners: you're in the right place.** The
+> [Plus4 build](https://github.com/ukbodypilot/NanoVNA-V2-DipStick/releases/tag/V2-1.0-plus4)
+> still comes from this repository. It is unofficial, so please report problems
+> with it [here](../../issues), not to HamRadioDude or the NanoVNA V2 developers.
+>
+> If DipStick is useful to you, thank its author through the links on its About
+> screen.
 
-> **SAA-2N owners: DipStick 2.0 for this unit now comes from DipStick itself.**
-> Download it from HamRadioDude's page:
-> **[DipStick 2.0 for the SAA-2N](https://github.com/HamRadioDude/NanoVNA-DipStick/releases/tag/saa2n-2.0)**.
-> It is this port with the same screens and features as V2-1.0, and it keeps
-> your V2-1.0 calibrations. We ran that exact file on our SAA-2N before it was
-> released. Follow the [install guide](doc/INSTALL.md) here with that file, and
-> report problems with it [there](https://github.com/HamRadioDude/NanoVNA-DipStick/issues).
-> The Plus4 build still comes from this repository.
-
-**Current version here: V2-1.0**, based on DipStick **DT-2.01**.
+**Last SAA-2N version here: V2-1.0** (frozen), based on DipStick **DT-2.01**.
 What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 | Main menu | Bands | Calibrate | Calibration wizard |
